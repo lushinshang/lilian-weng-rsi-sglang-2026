@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <title>研究流程中的能力落差</title>
+  <desc>直式示意：研究流程中較強與較弱環節。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#cc785c"/>
+    </marker>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#984b33"/>
+    </marker>
+    <style>
+      .bg { fill: #faf9f5; }
+      .title { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 36px; font-weight: 700; fill: #141413; }
+      .panel { fill: #f5f0e8; stroke: #d8cfc4; stroke-width: 2; }
+      .panel-hi { fill: #fff6f2; stroke: #cc785c; stroke-width: 2.5; }
+      .panel-warn { fill: #fdf2ee; stroke: #984b33; stroke-width: 2.5; }
+      .lbl { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 28px; font-weight: 700; fill: #141413; }
+      .lbl-hi { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 28px; font-weight: 700; fill: #984b33; }
+      .box { fill: #ffffff; stroke: #d8cfc4; stroke-width: 1.8; }
+      .box-hi { fill: #ffffff; stroke: #cc785c; stroke-width: 2; }
+      .txt { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 26px; font-weight: 500; fill: #3d3d3a; }
+      .txt-hi { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 26px; font-weight: 700; fill: #984b33; }
+      .conn { stroke: #cc785c; stroke-width: 3.5; fill: none; marker-end: url(#arr); }
+      .conn-muted { stroke: #8a867e; stroke-width: 3; fill: none; marker-end: url(#arr-m); }
+      
+      @keyframes pulseFlow {
+        0% { stroke-dashoffset: 28; opacity: 0.45; }
+        100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      @keyframes fadeStep {
+        from { opacity: 0.35; }
+        to { opacity: 1; }
+      }
+      .anim-1 { animation: fadeStep 0.7s ease-out 0.1s both; }
+      .anim-2 { animation: fadeStep 0.7s ease-out 0.35s both; }
+      .anim-3 { animation: fadeStep 0.7s ease-out 0.6s both; }
+      .anim-4 { animation: fadeStep 0.7s ease-out 0.85s both; }
+      .conn-flow { stroke-dasharray: 8 6; animation: pulseFlow 1.6s linear infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-1, .anim-2, .anim-3, .anim-4 { animation: none; opacity: 1; }
+        .conn-flow { animation: none; stroke-dasharray: none; opacity: 1; }
+      }
+
+      
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="720" height="1280"/>
+  
+  <text class="title" x="360" y="68" text-anchor="middle">研究流程中的能力落差</text>
+  <g class="anim-1">
+    <rect class="panel-warn" x="45" y="110" width="630" height="330" rx="16"/>
+    <text class="lbl-hi" x="360" y="165" text-anchor="middle">目前較難（主觀與開放）</text>
+    <rect class="box" x="75" y="205" width="265" height="180" rx="12"/>
+    <text class="txt" x="207" y="303" text-anchor="middle">提出好問題</text>
+    <rect class="box" x="380" y="205" width="265" height="180" rx="12"/>
+    <text class="txt" x="512" y="303" text-anchor="middle">形成假設</text>
+  </g>
+  <g class="anim-2">
+    <rect class="panel-hi" x="45" y="505" width="630" height="330" rx="16"/>
+    <text class="lbl" x="360" y="560" text-anchor="middle">目前較強（程式代理）</text>
+    <rect class="box-hi" x="75" y="600" width="265" height="180" rx="12"/>
+    <text class="txt-hi" x="207" y="698" text-anchor="middle">撰寫實驗程式</text>
+    <rect class="box-hi" x="380" y="600" width="265" height="180" rx="12"/>
+    <text class="txt-hi" x="512" y="698" text-anchor="middle">監看與除錯</text>
+  </g>
+  <g class="anim-3">
+    <rect class="panel-warn" x="45" y="900" width="630" height="310" rx="16"/>
+    <text class="lbl-hi" x="360" y="955" text-anchor="middle">目前仍弱（需洞見）</text>
+    <rect class="box" x="95" y="1005" width="530" height="150" rx="12"/>
+    <text class="txt" x="360" y="1088" text-anchor="middle">寫出有洞見的報告</text>
+  </g>
+  <path class="conn conn-flow" d="M 360 440 L 360 500"/>
+  <path class="conn conn-flow" d="M 360 835 L 360 895"/>
+
+</svg>

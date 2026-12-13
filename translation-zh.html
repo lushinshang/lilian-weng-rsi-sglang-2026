@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>Lilian Weng 談遞迴自我改進與 AI 研究未來（非官方繁中譯文）</title>
+<meta name="description" content="SGLang Summit 2026（2026-11-12 錄製，2026-12-02 發布）｜AI 翻譯與審查，未經人工校稿與原音複核">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Lilian Weng 談遞迴自我改進與 AI 研究未來（非官方繁中譯文）">
+<meta property="og:description" content="SGLang Summit 2026（2026-11-12 錄製，2026-12-02 發布）｜AI 翻譯與審查，未經人工校稿與原音複核">
+<meta property="og:image" content="https://lushinshang.github.io/lilian-weng-rsi-sglang-2026/images/illustration-paths-16x9.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lilian Weng 談遞迴自我改進與 AI 研究未來（非官方繁中譯文）">
+<meta name="twitter:description" content="SGLang Summit 2026（2026-11-12 錄製，2026-12-02 發布）｜AI 翻譯與審查，未經人工校稿與原音複核">
+<meta name="twitter:image" content="https://lushinshang.github.io/lilian-weng-rsi-sglang-2026/images/illustration-paths-16x9.webp">
+<meta property="og:url" content="https://lushinshang.github.io/lilian-weng-rsi-sglang-2026/translation-zh.html">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+<style data-theme>
+/* theme: custom */
+:root{--bg:#faf9f5;--surface:#f5f0e8;--ink:#141413;--muted:#5c5a54;--line:#e6dfd8;--accent:#cc785c;--accent-ink:#984b33;--note:#f5f0e8;--code:#ece6d8;--link:#984b33;--card:#ffffff;--card-line:#ebe6df;--shadow:0 6px 24px rgba(40,30,10,.08);--th-signal:var(--accent);--th-on-accent:#111111;}
+@media (prefers-color-scheme: dark){:root{--bg:#181715;--surface:#1f1e1b;--ink:#faf9f5;--muted:#a8a49c;--line:#383530;--accent:#d9896e;--accent-ink:#e49b82;--note:#252320;--code:#33302a;--link:#e49b82;--card:#252320;--card-line:#383530;--shadow:0 6px 24px rgba(0,0,0,.35);--th-signal:var(--accent);--th-on-accent:#111111;}}
+.skip{color:var(--th-on-accent)}
+h1{word-break:keep-all;overflow-wrap:anywhere;}
+</style>
+<style data-polish>
+/* .gh-ui 架構與決策索引（純 CSS 零 JS 篩選＋兩層手風琴） */
+.gh-ui {
+  --gh-canvas: #faf9f5;
+  --gh-surface: #f5f0e8;
+  --gh-card: #ffffff;
+  --gh-ink: #141413;
+  --gh-body: #3d3d3a;
+  --gh-muted: #5c5a54;
+  --gh-hairline: #e6dfd8;
+  --gh-hairline-soft: #ebe6df;
+  --gh-accent: #cc785c;
+  --gh-accent-active: #984b33;
+  --gh-pill-bg: #efe9de;
+  background: var(--gh-canvas);
+  color: var(--gh-body);
+  border: 1px solid var(--gh-hairline);
+  border-radius: 16px;
+  padding: 20px 16px;
+  margin: 2.2rem 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.55;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+.gh-ui *, .gh-ui *::before, .gh-ui *::after { box-sizing: border-box; }
+@media (prefers-color-scheme: dark) {
+  .gh-ui {
+    --gh-canvas: #181715;
+    --gh-surface: #1f1e1b;
+    --gh-card: #252320;
+    --gh-ink: #faf9f5;
+    --gh-body: #e6dfd8;
+    --gh-muted: #a8a49c;
+    --gh-hairline: #383530;
+    --gh-hairline-soft: #2e2c28;
+    --gh-accent: #d9896e;
+    --gh-accent-active: #e49b82;
+    --gh-pill-bg: #2a2723;
+  }
+}
+.gh-hero {
+  background: var(--gh-surface);
+  border: 1px solid var(--gh-hairline);
+  border-radius: 12px;
+  padding: 18px 16px;
+  margin-bottom: 16px;
+}
+.gh-hero-title {
+  margin: 0 0 6px 0;
+  color: var(--gh-ink);
+  font-family: Georgia, "Noto Serif TC", "Songti TC", serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.gh-lead {
+  margin: 0 0 12px 0;
+  color: var(--gh-body);
+  font-size: 14px;
+}
+.gh-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.gh-stat {
+  background: var(--gh-card);
+  border: 1px solid var(--gh-hairline);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.gh-stat-num {
+  display: block;
+  color: var(--gh-ink);
+  font-family: Georgia, "Noto Serif TC", serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.gh-stat-lbl {
+  display: block;
+  color: var(--gh-muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+.gh-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.gh-ui a.gh-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 9999px;
+  background: var(--gh-pill-bg); border: 1px solid var(--gh-hairline);
+  color: var(--gh-ink); font-size: 13px; font-weight: 500; text-decoration: none;
+}
+.gh-ui a.gh-pill:hover { border-color: var(--gh-accent); color: var(--gh-accent-active); }
+.gh-pill-cnt { color: var(--gh-muted); font-size: 12px; }
+.gh-flt-anchor { display: block; height: 0; overflow: hidden; scroll-margin-top: 72px; }
+.gh-filter { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--gh-hairline); }
+.gh-filter-lbl { display: block; color: var(--gh-muted); font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+.gh-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gh-ui a.gh-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 9999px;
+  background: var(--gh-card); border: 1px solid var(--gh-hairline);
+  color: var(--gh-body); font-size: 12.5px; font-weight: 500; text-decoration: none;
+}
+.gh-ui a.gh-chip:hover { border-color: var(--gh-accent); color: var(--gh-accent-active); }
+.gh-ui a.gh-chip-all { background: var(--gh-ink); color: var(--gh-canvas); border-color: var(--gh-ink); }
+.gh-chip-cnt { color: var(--gh-muted); font-size: 11.5px; }
+.gh-ui a.gh-chip-all .gh-chip-cnt { color: var(--gh-hairline); }
+.gh-fbar {
+  display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  background: var(--gh-card); border: 1px solid var(--gh-accent); border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 14px; font-size: 13px; color: var(--gh-ink);
+}
+.gh-fmsg { display: none; }
+.gh-ui a.gh-fclear {
+  padding: 3px 10px; border-radius: 9999px; background: var(--gh-pill-bg);
+  border: 1px solid var(--gh-hairline); color: var(--gh-accent-active);
+  font-size: 12px; font-weight: 600; text-decoration: none;
+}
+.gh-section {
+  background: var(--gh-surface); border: 1px solid var(--gh-hairline);
+  border-radius: 12px; padding: 14px; margin-bottom: 12px;
+}
+.gh-section summary.gh-section-head {
+  list-style: none; cursor: pointer; display: flex; align-items: center;
+  justify-content: space-between; gap: 10px; color: var(--gh-ink);
+}
+.gh-section summary.gh-section-head::-webkit-details-marker { display: none; }
+.gh-sec-main { min-width: 0; }
+.gh-sec-title { display: block; font-size: 16.5px; font-weight: 600; color: var(--gh-ink); line-height: 1.35; }
+.gh-sec-title::before { content: "▸ "; color: var(--gh-accent); font-weight: 700; }
+.gh-section[open] > summary .gh-sec-title::before { content: "▾ "; }
+.gh-sec-sub { display: block; font-size: 13px; color: var(--gh-muted); margin-top: 2px; }
+.gh-sec-badge {
+  flex-shrink: 0; padding: 3px 10px; border-radius: 9999px;
+  background: var(--gh-card); border: 1px solid var(--gh-hairline);
+  color: var(--gh-accent-active); font-size: 12px; font-weight: 600;
+}
+.gh-subs { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.gh-sub {
+  background: var(--gh-canvas); border: 1px solid var(--gh-hairline-soft);
+  border-radius: 10px; padding: 10px 12px;
+}
+.gh-sub[open] { border-color: var(--gh-hairline); }
+.gh-sub summary.gh-sub-head {
+  list-style: none; cursor: pointer; display: flex; align-items: center;
+  justify-content: space-between; gap: 8px; color: var(--gh-ink);
+  font-size: 14.5px; font-weight: 600; line-height: 1.4;
+}
+.gh-sub summary.gh-sub-head::-webkit-details-marker { display: none; }
+.gh-sub-title { min-width: 0; }
+.gh-sub-title::before { content: "▸ "; color: var(--gh-accent); }
+.gh-sub[open] > summary .gh-sub-title::before { content: "▾ "; }
+.gh-sub-cnt { flex-shrink: 0; color: var(--gh-muted); font-size: 12px; font-weight: 500; }
+.gh-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+@media (min-width: 680px) {
+  .gh-ui { padding: 22px; }
+  .gh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.gh-card {
+  background: var(--gh-card); border: 1px solid var(--gh-hairline-soft);
+  border-radius: 8px; padding: 12px 14px; min-width: 0;
+}
+.gh-card:hover { border-color: var(--gh-accent); }
+.gh-card-title {
+  display: block; color: var(--gh-accent-active);
+  font-size: 14px; font-weight: 700; line-height: 1.4; margin-bottom: 5px;
+}
+.gh-card-desc {
+  margin: 0; color: var(--gh-body); font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere;
+}
+.gh-back-wrap { margin-top: 10px; text-align: right; }
+.gh-ui a.gh-back { color: var(--gh-muted); font-size: 12px; text-decoration: none; }
+.gh-ui a.gh-back:hover { color: var(--gh-accent-active); }
+.gh-foot { margin: 8px 2px 0 2px; color: var(--gh-muted); font-size: 12px; text-align: center; }
+.gh-ui a:focus-visible, .gh-section summary:focus-visible, .gh-sub summary:focus-visible {
+  outline: 2px solid var(--gh-accent); outline-offset: 2px; border-radius: 4px;
+}
+
+/* 純 CSS 篩選邏輯 */
+#f-arch:target ~ .gh-hero a.gh-chip-all,
+#f-sov:target ~ .gh-hero a.gh-chip-all,
+#f-gov:target ~ .gh-hero a.gh-chip-all,
+#f-eval:target ~ .gh-hero a.gh-chip-all,
+#f-terms:target ~ .gh-hero a.gh-chip-all {
+  background: var(--gh-card); color: var(--gh-body); border-color: var(--gh-hairline);
+}
+#f-arch:target ~ .gh-hero a.gh-chip[href="#f-arch"],
+#f-sov:target ~ .gh-hero a.gh-chip[href="#f-sov"],
+#f-gov:target ~ .gh-hero a.gh-chip[href="#f-gov"],
+#f-eval:target ~ .gh-hero a.gh-chip[href="#f-eval"],
+#f-terms:target ~ .gh-hero a.gh-chip[href="#f-terms"] {
+  background: var(--gh-accent); color: #ffffff; border-color: var(--gh-accent);
+}
+#f-arch:target ~ .gh-fbar, #f-sov:target ~ .gh-fbar, #f-gov:target ~ .gh-fbar, #f-eval:target ~ .gh-fbar, #f-terms:target ~ .gh-fbar { display: flex; }
+#f-arch:target ~ .gh-fbar .gh-fmsg-arch { display: inline; }
+#f-sov:target ~ .gh-fbar .gh-fmsg-sov { display: inline; }
+#f-gov:target ~ .gh-fbar .gh-fmsg-gov { display: inline; }
+#f-eval:target ~ .gh-fbar .gh-fmsg-eval { display: inline; }
+#f-terms:target ~ .gh-fbar .gh-fmsg-terms { display: inline; }
+
+#f-arch:target ~ .gh-section:not(.t-arch), #f-arch:target ~ .gh-section .gh-sub:not(.t-arch), #f-arch:target ~ .gh-section .gh-card:not(.t-arch), #f-arch:target ~ .gh-section .gh-sec-badge, #f-arch:target ~ .gh-section .gh-sub-cnt { display: none; }
+#f-sov:target ~ .gh-section:not(.t-sov), #f-sov:target ~ .gh-section .gh-sub:not(.t-sov), #f-sov:target ~ .gh-section .gh-card:not(.t-sov), #f-sov:target ~ .gh-section .gh-sec-badge, #f-sov:target ~ .gh-section .gh-sub-cnt { display: none; }
+#f-gov:target ~ .gh-section:not(.t-gov), #f-gov:target ~ .gh-section .gh-sub:not(.t-gov), #f-gov:target ~ .gh-section .gh-card:not(.t-gov), #f-gov:target ~ .gh-section .gh-sec-badge, #f-gov:target ~ .gh-section .gh-sub-cnt { display: none; }
+#f-eval:target ~ .gh-section:not(.t-eval), #f-eval:target ~ .gh-section .gh-sub:not(.t-eval), #f-eval:target ~ .gh-section .gh-card:not(.t-eval), #f-eval:target ~ .gh-section .gh-sec-badge, #f-eval:target ~ .gh-section .gh-sub-cnt { display: none; }
+#f-terms:target ~ .gh-section:not(.t-terms), #f-terms:target ~ .gh-section .gh-sub:not(.t-terms), #f-terms:target ~ .gh-section .gh-card:not(.t-terms), #f-terms:target ~ .gh-section .gh-sec-badge, #f-terms:target ~ .gh-section .gh-sub-cnt { display: none; }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="章節 1：開場（00:00）">章節 1：開場</a></li><li><a href="#sec-2" title="章節 2：遞迴自我改進指什麼（01:33）">章節 2：遞迴自我改進指什麼</a></li><li><a href="#sec-3" title="章節 3：哪些問題適合用 RSI？（03:29）">章節 3：哪些問題適合用 RSI？</a></li><li><a href="#sec-4" title="章節 4：發想與評估為何仍然困難（07:01）">章節 4：發想與評估為何仍然困難</a></li><li><a href="#sec-5" title="章節 5：教模型做實證科學（08:59）">章節 5：教模型做實證科學</a></li><li><a href="#sec-6" title="章節 6：把 RSI 推向數學與程式之外（11:59）">章節 6：把 RSI 推向數學與程式之外</a></li><li><a href="#sec-7" title="章節 7：如何衡量研究進展（14:39）">章節 7：如何衡量研究進展</a></li><li><a href="#sec-8" title="章節 8：模型能學會評估自己嗎？（18:14）">章節 8：模型能學會評估自己嗎？</a></li><li><a href="#sec-9" title="章節 9：人類研究者的角色（20:25）">章節 9：人類研究者的角色</a></li><li><a href="#sec-10" title="章節 10：學習，但不把理解外包（24:59）">章節 10：學習，但不把理解外包</a></li><li><a href="#sec-11" title="章節 11：給研究新手的建議（27:45）">章節 11：給研究新手的建議</a></li><li><a href="#sec-12" title="章節 12：重新思考怎麼教（31:23）">章節 12：重新思考怎麼教</a></li><li><a href="#sec-13" title="章節 13：對 AI 廢料說不（32:42）">章節 13：對 AI 廢料說不</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">全文譯本（非官方）</p>
+<h1>Lilian Weng 談遞迴自我改進與 AI 研究未來（非官方繁中譯文）</h1>
+<p class="lede">SGLang Summit 2026（2026-11-12 錄製，2026-12-02 發布）｜AI 翻譯與審查，未經人工校稿與原音複核</p>
+<p class="byline">譯本整理：2026-12-12</p>
+</header>
+<main id="main"><article>
+<aside class="note"><p>本譯文為非官方繁體中文翻譯，由 AGY、Claude Sonnet 與 Claude Opus 協作完成，未經人工逐句校稿亦未對照原音，僅供研究與對照閱讀。如有出入，請以原片為準。</p></aside>
+<ul><li>原影片連結：<a href="https://www.youtube.com/watch?v=un-SX0Egcb8" target="_blank" rel="noopener noreferrer">YouTube 原片</a></li><li>雙語同步播放器：<a href="player.html">player.html</a></li><li>返回導讀主文：<a href="index.html">深度導讀</a></li></ul>
+<hr>
+<h2 id="sec-1">章節 1：開場（00:00）</h2>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=6s" target="_blank" rel="noopener noreferrer">00:06</a> 大家好。很高興能在這陽光普照的美好舊金山日子裡來到這裡，主持這場爐邊對談。所以我們這場沒有真的爐火。我們今天的來賓是 Lilian，我們當中許多人都看過她的文章，對吧？將近十年來，她一直在 Lil&#x27;Log 這個部落格上寫作。如果你還沒讀過，我強烈建議你去看看。無論是擴散模型、代理（agents）還是安全議題，它都是學習 AI 新興主題的絕佳資源。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=37s" target="_blank" rel="noopener noreferrer">00:37</a> 它真的是一個很棒的資源。對我來說，它其實有點像任何新興領域的 Google Maps，尤其是對我們這些本身不是 AI 研究人員的人而言。Lilian 在 OpenAI 待了大約六年。她從機器人領域起家，接著在安全系統與應用 AI 研究方面擔任領導角色。她共同創辦了 Thinking Machines，而現在她回到了 OpenAI，領導遞迴改進研究。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=68s" target="_blank" rel="noopener noreferrer">01:08</a> 歡迎妳，Lilian。謝謝。希望今天我們能聊聊妳最近的一篇部落格文章，也就是妳今年夏天寫的那篇，談 Harness Engineering（模型外圍執行框架工程）如何可能成為推進遞迴自我改進（RSI）的一條路徑。我會稍微深入聊聊妳是如何發展出對這個主題的想法，我們該如何評估這個主題的現在與未來，以及在 AI 承擔了大量研究工作的時代，人類的角色是什麼。聽起來可以嗎？好。</p>
+<h2 id="sec-2">章節 2：遞迴自我改進指什麼（01:33）</h2>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=93s" target="_blank" rel="noopener noreferrer">01:33</a> 好的。那麼或許第一件事，我們可以先從妳如何定義 RSI 開始？這個詞對許多人來說有著不同的含義。所以很想了解妳在工作中所採用的嚴謹定義是什麼。好的，沒問題。如果我們看 RSI 這個詞的字面意思，就是遞迴自我改進（Recursive Self-Improvement）。如果你只是試圖打造一台機器，比方說一個能更新自身權重的語言模型，這就像是對這個詞的字面解讀。但對我來說，我覺得這種非常字面的解讀方式只是達成目的的手段。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=128s" target="_blank" rel="noopener noreferrer">02:08</a> 我需要退一步來思考，你究竟想從 RSI 中獲得什麼。而且，我認為這個詞被過度炒作了。所以我更傾向於從如何讓模型變得更好的角度來思考，因為它已經提升了跨不同領域這麼多知識工作者的生產力。我們要如何讓它變得更好，以服務 AI 研究人員、提升他們的生產力、讓他們覺得自己更有能力去測試想法、否證特定假設，讓除錯變得更容易，而且最終我們能看到模型變得</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=165s" target="_blank" rel="noopener noreferrer">02:45</a> 如此有用，以至於改進模型本身的進展變得更快。這就是我對 RSI 的整體解讀。我確實認為，思考我們需要做哪一類的研究來讓模型本身變得更好是很重要的，並且要檢視訓練模型的整個脈絡，從資料開始，到不同的訓練階段、如何設計強化學習（RL），最終落實到模型上，因為每個階段都很重要，最終才能讓模型變得更好。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=201s" target="_blank" rel="noopener noreferrer">03:21</a> 而不只是要求模型去編輯它自己的權重。對，這就是我的看法。那麼基於這個定義，妳希望在一個問題中看到什麼特質，讓妳能基本上判定「這是一個非常適合 RSI 的目標」，或者「不，</p>
+<h2 id="sec-3">章節 3：哪些問題適合用 RSI？（03:29）</h2>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=215s" target="_blank" rel="noopener noreferrer">03:35</a> 這個還沒準備好，我們還不應該對它應用 RSI」？嗯。如果我們想想 AI 到目前為止的進展，特別是在數學與程式設計方面，有些人可能會說它已經達到超越人類的水準了。我認為在數學方面，從我的角度來看，它絕對已經超越人類了，而且該怎麼說呢，這非常令人印象深刻，</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=247s" target="_blank" rel="noopener noreferrer">04:07</a> 而且看到它這麼快就達到這個境界，對我來說有點震撼。如果你看那些模型取得進展的任務的共同特徵，它們在各自的領域內都是可驗證的。問題本身非常獨立完整。你有一個評估指標，讓你在強化學習期間可以施加很大的最佳化壓力，並讓模型探索解空間，最終收斂到針對這個目標高度最佳化的結果。所以整體來說，對於這類疑問或問題，如果我們回想幾十年前那些非常經典的 ML 問題，它們某種程度上都是這種形式。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=286s" target="_blank" rel="noopener noreferrer">04:46</a> 你有某些指標、你有準確率、你有這個和那個可以最佳化，然後你大致上就可以把這些丟進你的強化學習機器裡，問模型說：好，你要如何最佳化演算法本身來最佳化這些指標？而我認為模型在這方面可以表現得超級好，特別是考量到程式設計代理（coding agent）的進展。而如果我們退一步，我們甚至可以問這樣的問題：我們要如何讓 模型更擅長編輯，整體來說，就是更有效率地編輯演算法，例如用於最佳化問題。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=325s" target="_blank" rel="noopener noreferrer">05:25</a> 所以那更像是一種後設方法（meta method）。至於另一類我仍然認為模型還很吃力的問題，或許一個類似的例子是，曾經有段時間人們會覺得，或許現在也還是這樣，模型不擅長幽默感。你問模型：「喔，跟我講個笑話。」所有的模型都會跟你講同一個笑話。像是科學家最討厭什麼？嗯，答案是原子，因為一切都是原子「掰」出來的，就是這類的笑話。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=359s" target="_blank" rel="noopener noreferrer">05:59</a> 然後它就坍縮成某個問題最常見、最中庸的那種表述了。我覺得當你問一個問題，像是「喔，針對我的問題，最有趣的想法是什麼？」時，這就滿困難的。「設計實驗來測試我的假設的正確方式是什麼？」或者甚至是一個更大的問題，像是「AI 領域中最值得研究的重要問題是什麼？」當你問模型這類問題時，判斷標準或衡量品質的方式是非常主觀的。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=394s" target="_blank" rel="noopener noreferrer">06:34</a> 這也意味著，要設計非常針對性的強化學習任務來最佳化這一點是非常困難的。而且事實是，如果你召集一群研究人員，像是超級優秀的研究人員，然後你問他們這個問題，他們彼此之間也會意見分歧、各執一詞。所以，我認為這就是其中一個挑戰。而且我們也還在努力解決這個問題。</p>
+<h2 id="sec-4">章節 4：發想與評估為何仍然困難（07:01）</h2>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=421s" target="_blank" rel="noopener noreferrer">07:01</a> 所以我想幽默感是一個非常好的例子，說明某件事非常難以評估。還有沒有其他更貼近工程面的例子，是妳認為「這個問題還沒有準備好迎接遞迴自我改進」的？我認為整體來說，像是構想發想，比較偏軟性的問題。或者我應該說，如果我把做研究的整個流程想過一遍，你會從提出問題開始，接著想出點子，設計實驗、寫程式、執行實驗、盯著實驗跑、取得結果、分析結果，最後寫成報告。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=456s" target="_blank" rel="noopener noreferrer">07:36</a> 好的。我認為程式設計代理已經能把中間那一段處理得非常好了。它們可以寫程式、可以實作、可以盯著實驗跑。但是像最一開始提出正確問題、提出正確假設這類事情，或者甚至像是寫出一份結構完整、獨立自足且帶有非常良好洞見的報告，我認為模型仍然表現得很掙扎。好的。但這跟評估的品質有關嗎？</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=489s" target="_blank" rel="noopener noreferrer">08:09</a> 還是跟評估的速度有關？還是有其他洞見可以說明，為什麼這個流程的早期階段難以應用 RSI？是的。評估或評量絕對是瓶頸之一。就像我前面提到的，如果你召集一群研究人員，請他們判斷哪個想法好或壞，他們彼此之間會意見不合。我想我們可以一路執行到最後再看看結果，對吧，就是去評估輸出系統，那樣沒問題。嗯哼。所以針對這類問題，我想，或許幽默感不是最好的例子，我們先聚焦在構想發想這部分好了，我們要如何取得進展？</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=526s" target="_blank" rel="noopener noreferrer">08:46</a> 我們基本上要如何把它們推近到 嗯哼。一個我們能以更可靠的方式對它們應用 RSI 的狀態？嗯哼。我想，我會說一個好的模型仍然非常重要。</p>
+<h2 id="sec-5">章節 5：教模型做實證科學（08:59）</h2>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=543s" target="_blank" rel="noopener noreferrer">09:03</a> 大概我會從兩個部分來思考如何讓模型非常擅長做研究。一個是，如果你把模型想像成一個非常聰明的學生，學過數學、或許還有一些物理，而且非常擅長寫程式，他們受過大學教育，但從未做過 AI 研究。那麼，要讓這個學生真正擅長做 AI 研究，還缺少什麼呢？其中一部分是，他們需要對過去發生過的事情有足夠的先備知識，</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=578s" target="_blank" rel="noopener noreferrer">09:38</a> 包括歷史脈絡、最常見的定理是什麼、哪些已被證明是正確的、哪些是錯誤的。在這部分，基礎模型的整體訓練應該能夠賦予模型這種先備知識。有很多好的資料、好的 token 是我們可以找到並餵給模型的。另一部分是，AI 研究在本質上就是一門實證科學。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=609s" target="_blank" rel="noopener noreferrer">10:09</a> 所以我覺得這正是它與數學相當不同的地方，因為，對於某些假設，如果以前沒有人測試過，而且你也從未跑過實驗，你可能就是沒有足夠的實質證據來得出一個非常紮實的結論，看它到底行不行得通。你不能只是靠推論或列個公式，就說這行得通或行不通。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=642s" target="_blank" rel="noopener noreferrer">10:42</a> 你確實需要跑大量的實驗，看看哪些有效、哪些無效，並試著找出共同點，試著找出解釋它的方法。我會說，舉例來說，大家都知道擴展定律（scaling law），在人們真正把算力規模放大 並試著把東西畫在這個雙對數座標圖上之前，大概沒有人會注意到這件事。所以實證的部分意味著你確實需要跑大量的實驗，</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=674s" target="_blank" rel="noopener noreferrer">11:14</a> 而且有不同的方法可以教導模型如何執行這個實驗、觀察並將實驗結果連結回你的假設，然後總結這到底行不行得通。我認為大量這類實驗會幫助模型變得好很多，更能勝任研究人員的角色，所以這個 有道理，所以妳是說，不只是改進模型或驗證方法，我們還需要更擅長用不同的方式來界定問題。我想人類通常做這件事的方式是試著尋找類比，對吧？</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=707s" target="_blank" rel="noopener noreferrer">11:47</a> 比方說，如果我用問題 B 的角度來思考問題 A，我能不能應用我已經從 B 學到的東西，並試著找出突破新領域的方法？聽起來我們在 RSI 的新問題上也需要做同樣的事。</p>
+<h2 id="sec-6">章節 6：把 RSI 推向數學與程式之外（11:59）</h2>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=720s" target="_blank" rel="noopener noreferrer">12:00</a> 那麼考量到這一點，我知道沒有人有水晶球，但這是一個變化非常非常快速的領域，妳認為下一類 會變得容易處理的問題會是什麼呢？我們已經有了程式設計、數學和類似領域。在這個領域中，還有沒有另一類問題即將變得可行？嗯，我……</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=752s" target="_blank" rel="noopener noreferrer">12:32</a> 這個嘛……嗯，如果我思考 AI 研究本身，或者其他更多領域，大概會是，像是，延伸到我們如何讓模型更擅長做實證科學，也就是當最佳化無法像數學那樣頻繁且密集地發生時。因為就像我們都知道的，在沙盒中的數學與程式設計，或者只是透過取樣和跑大量的 rollout（模型跑一次完整嘗試軌跡），</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=787s" target="_blank" rel="noopener noreferrer">13:07</a> 你可以透過讓模型自行探索來學到很多，而不需要太多在模型權重之外的上下文。但如果我們想把它擴展到更多其他科學領域，或許，或許生物學是其中一個方向。像是你想推進生物學，推進所有的相關研究，最終你還是得進入濕實驗室。你需要拿真實的東西來做實驗，而其中有些實驗可能要花上好幾年才能真正得出結論。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=824s" target="_blank" rel="noopener noreferrer">13:44</a> 相較之下，在推論引擎中跑一次 rollout 只需要幾秒鐘，兩者非常不同。正因如此，實證的部分限制了你能收集到多少模型自行探索、自主學習的成果。所以我確實認為 AI 研究大概處於中間位置。我們仍然需要跑實驗，這意味著我們需要 GPU 資源來讓模型能夠學習。但不像生物學那麼慢。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=856s" target="_blank" rel="noopener noreferrer">14:16</a> 所以，如果我說要讓 AI 擴展到其他科學領域，我們需要聰明地思考如何分配資源，好讓模型能從有限或較慢的試誤（trial and error）週期中學習。</p>
+<h2 id="sec-7">章節 7：如何衡量研究進展（14:39）</h2>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=879s" target="_blank" rel="noopener noreferrer">14:39</a> 用 RSI 來做 AI 聽起來很棒。自家技術自己用（dogfooding），對吧？在這方面妳如何衡量進展呢？一旦你從零到一之後，要衡量「嘿，我可以用更快或稍微好一點的方式做同樣的事」是很容易的。但當你在其他領域，像是新的 AI 技術或生物學中處於從零到一的階段時，你如何衡量自己確實正朝著那個目標前進？嗯，我相信最近 Anthropic 和 OpenAI 都有發表公開的部落格文章，談論他們如何衡量 AI 模型</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=915s" target="_blank" rel="noopener noreferrer">15:15</a> 或程式設計代理如何加速了研究人員團隊及許多其他職能的內部生產力。所以，正如我們觀察到的，而且我在最一開始也提到，我確實看到代理，無論是程式設計代理還是通用代理，我確實看到它有助於加速所有知識工作者與不同領域的生產力。而這我會說是衡量成果的一種方式。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=951s" target="_blank" rel="noopener noreferrer">15:51</a> 人們整體上覺得更有能力，也覺得他們能推進得更快。他們可以花更多時間思考更高層次的問題，像是更偏策略性的問題。「這個問題值得研究嗎？」而不是花大量時間只是去試試看，因為實際嘗試的部分已經變得非常快了。至於你提到的部分，也就是我們究竟是只讓現有流程變快，還是或許有其他做法。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=983s" target="_blank" rel="noopener noreferrer">16:23</a> 如果我單純思考研究專案，我確實認為這條界線相當模糊。因為如果有辦法能讓我們把實驗，以及達成—— 像是證明假設或否證假設——變得快上許多，這將會，像是，讓整個……在這整個流程中，有很多潛在的環節你可能會犯錯，或者說出點小狀況。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1021s" target="_blank" rel="noopener noreferrer">17:01</a> 比方說，你需要確保可以信任模型，能正確設定它正在研究的那個模型。你需要信任模型能非常有效率地使用 GPU，並且在設計要跑哪種實驗方面也非常有效，而且你想要確保模型沒有在作弊（cheating）。模型應該要知道，模型應該要確實如實回報自己做過的事情，這當中也存在安全與對齊方面的疑慮。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1055s" target="_blank" rel="noopener noreferrer">17:35</a> 我確實認為，只要解決所有這些問題，並確保整個流程真的如預期般快速運作，就會為我們帶來很大的改進空間。而隨著我們不斷推升整個實驗迴圈的效率，你會來到一個階段，意識到：好，為了讓它更快邁向下一個層級，我需要做一些更大幅度的改變，像是更大規模的革新，像是也許我可以跳過這個步驟，或者也許我應該徹底改變這裡的路徑。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1090s" target="_blank" rel="noopener noreferrer">18:10</a> 嗯，但我確實認為這一切會自然而然發生。對。</p>
+<h2 id="sec-8">章節 8：模型能學會評估自己嗎？（18:14）</h2>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1095s" target="_blank" rel="noopener noreferrer">18:15</a> 那麼，如果評估在這個迴圈中如此重要，我們該怎麼看待評估器本身呢？它們必須是獨立於模型之外、完全客觀的技術嗎？還是我們可以使用，在迴圈中使用基於 AI 的近似評估，讓模型學到一些如何評估自己的方法，並將這些方法應用於加速自身的迴圈？嗯，所以在評估這部分，肯定是人類的洞見，</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1128s" target="_blank" rel="noopener noreferrer">18:48</a> 或者說研究人員的監督、來自研究人員的回饋，都非常重要。也許我會用的一個比喻是，在很早期他們剛開始為了對齊目的而訓練模型時；當時模型對於什麼是好、什麼是壞還沒有很好的判斷力，以及什麼是偏好的、什麼不是，那時我們有 RLHF，也就是人類回饋強化學習。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1159s" target="_blank" rel="noopener noreferrer">19:19</a> 我們算是用人類回饋來引導啟動（bootstrap）模型，然後最終模型就變得更好了。模型擁有了這種知識，甚至可以自己判斷自己的行為，接著我們就開始透過提示（prompt）讓模型擔任評分器，去評判所有那些行為。我想對 AI 研究來說，我希望這條路徑大概是類似的。我們確實需要來自研究人員的回饋，讓模型能夠引導啟動到某個階段，但最終的試驗場、終極的試驗場，是我們希望能看到整體的開發週期變得更好。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1197s" target="_blank" rel="noopener noreferrer">19:57</a> 像是我們希望能看到，該怎麼說呢，我們研發出下一代模型所需的時間變得更短。這非常合理。你知道，我花了很多時間嘗試用 AI 來最佳化系統，而實際執行系統產出物，像是 GPU kernel 之類的東西，往往才是瓶頸所在。因此，讓 AI 更擅長近似評估，並只偶爾才進行完整的外部評估，聽起來絕對是一條很好的前進方向。</p>
+<h2 id="sec-9">章節 9：人類研究者的角色（20:25）</h2>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1225s" target="_blank" rel="noopener noreferrer">20:25</a> 好，現在讓我切換到一個我認為從博士生到任何還沒到退休年齡的研究人員心裡都在想的問題，那就是：如果我們身處一個 AI 在研究過程中扮演如此重要角色的時代，那麼人類研究人員在這個迴圈裡到底在做什麼呢？所以妳對人類在做什麼有什麼看法？他們帶進這個迴圈的獨特能力是什麼，而且至少在一段時間內可能還會存在？</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1256s" target="_blank" rel="noopener noreferrer">20:56</a> 嗯，這是個很棒的問題，我個人也常常思考這件事。這也許比較像是我個人看待事情的框架。如果我檢視我們的日常工作，我們過去常常自己寫很多程式碼，而現在，或者說在很短的時間內，我，</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1289s" target="_blank" rel="noopener noreferrer">21:29</a> 我覺得大概就在幾個月內，大家開始轉向使用程式設計代理，而現在像我自己寫程式碼或審查程式碼，已經變成一件很罕見的事，而且這種急劇的轉變絕對代表著某些好處，對吧？否則大家也不會這麼做。那是因為當我有能力去指揮很多 子代理（subagent）來快速實作想法時，我覺得，好，我其實可以……</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1324s" target="_blank" rel="noopener noreferrer">22:04</a> 我過去也許有無窮無盡想嘗試的想法清單，但因為時間限制或資源限制，我只能從第一個開始，我必須做出取捨。但現在我其實可以非常快速地開始嘗試各種不同的想法，某種程度上像是大家都不再只是個別貢獻者（IC），每個人都是技術主管（TL），手下有一群人可以讓你指導和下指令。而且你能嘗試的工作範疇也變得大很多。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1359s" target="_blank" rel="noopener noreferrer">22:39</a> 大家確實喜歡這樣，因為這給了你更多空間去思考更高層次、更有趣的事情。我是說，我確實能回想起過去我花個四、五個小時就只是坐在角落寫程式，想著：喔，這就是工藝精神。這感覺真美好。我到現在還是很享受那樣的感覺。但那是截然不同類型的工作。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1390s" target="_blank" rel="noopener noreferrer">23:10</a> 有了程式設計代理之後，它開啟了另一種工作模式。而且我確實覺得在研究方面，創造力也因此獲得了提升。我想回到妳剛才提到的那一點，沒錯，就在非常短的時間內，我們從沒人在寫程式碼，演變成沒人在讀程式碼，這在很多方面其實滿可怕的，但沒關係。我們待會再聊這部分。不過你知道，當你問很多人「人類的角色會是什麼」時，他們 同樣也會說是那些高層次的事，像是決定你要問什麼問題、界定問題架構等等。而我很好奇妳的看法是，這類事情到底有什麼特質，讓它很難被自動化並繼續由人類掌握，</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1427s" target="_blank" rel="noopener noreferrer">23:47</a> 以及這究竟是「目前」還屬於人類的工作，還是六個月後我們又會進行同樣的討論，結果連這部分也消失了。妳對這點有什麼想法？我想這取決於你是否認為 AI 模型最終就只是一個工具。如果它只是一個工具，那我就會想把我的工具對準我感興趣的問題，對吧？或者作為人類社會，我們會想把這個工具對準最關鍵的問題來解決。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1457s" target="_blank" rel="noopener noreferrer">24:17</a> 就像人們常談到的，例如解決癌症問題，或是解決能源問題。而且我確實認為，AI 有潛力透過著手解決非常困難的問題來創造大量益處。困難的問題實在太多了。我們看到了在數學領域的成功，但那只是其中一個領域。而從這個意義上來說，我認為人類永遠都會在其中扮演角色。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1488s" target="_blank" rel="noopener noreferrer">24:48</a> 另外，也許可以考慮另一個層面：人類向來非常重視人與人之間的溝通，而這部分在未來將會變得更加重要。</p>
+<h2 id="sec-10">章節 10：學習，但不把理解外包（24:59）</h2>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1499s" target="_blank" rel="noopener noreferrer">24:59</a> 嗯，這很有道理。我們回頭聊聊。妳剛才稍微提到了妳把時間花在哪裡，這非常有趣。嗯哼。那在這個新世界裡，當妳選擇花時間提升自己的某些技能時，妳會想提升哪些技能？妳會試著去反覆精進和學習的是哪些事物？我覺得最重要的技能，永遠是知道如何學習一件新事物。這大概是我在博士班期間覺得自己最珍視的一項收穫。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1533s" target="_blank" rel="noopener noreferrer">25:33</a> 那段過程非常痛苦。你會覺得自己被丟進一個問題裡，完全不知道這是怎麼回事，然後你必須想辦法整理出頭緒。然後我想在我的整個職涯中，在每一個階段我都有這種感覺。我覺得這是一個全新的問題。我該怎麼解決它？好，接著你就必須從第一性原理（first principle）出發，把事情徹底想過一遍，理解每一個要素，然後你才能建構出自己的解決方法。我認為這是一項非常重要的技能，我們必須非常有意識地去培養它。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1570s" target="_blank" rel="noopener noreferrer">26:10</a> 而在現今這個時代，我確實覺得要保持這種有意識的練習變得更困難了，因為現在很容易就可以問你的 Codex 這個問題、那個問題，它給你一個不好的答案，你讀了那個答案，就覺得自己學會了。當然，有時候你確實學到了一些事實性的知識，這點無庸置疑。也確實學到了一些特定的分析方法，但有時候那只是「你以為自己學會了」的錯覺。你真的學會了嗎？</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1600s" target="_blank" rel="noopener noreferrer">26:40</a> 舉例來說，如果你正在跑一個實驗，你看到了一些非預期的結果，你知道為什麼它會非預期嗎？還是你只是說，好吧，這招沒用，讓我換成另一種做法。或者你嘗試了某個干預措施，它解決了這個非預期的行為。為什麼會這樣？你就這樣直接往下一步走，然後說「我解決了」嗎？但我認為，要去思考並多問為什麼，去弄清楚為什麼某件事有效、為什麼無效，這絕對需要更多的時間，而且我確實覺得整體而言大家變得越來越沒耐心，要強迫自己專注並保持耐心是很困難的。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1635s" target="_blank" rel="noopener noreferrer">27:15</a> 不過我確實認為這對學習非常必要，因為就定義上來說，學習本來就應該是痛苦的。嗯，這完全說得通。像是我很喜歡告訴年輕研究人員的一件事，就是你永遠要從量測問題開始，對吧？所以或許即使在 AI 領域，我也會告訴大家，你可以盡情使用所有你想用的 AI 來解決問題，但要用傳統的老方法來寫評估器或進行分析，只為了確保你能真正理解為什麼它無效或為什麼有效，對吧？不一定要等到它行不通才這麼做。</p>
+<h2 id="sec-11">章節 11：給研究新手的建議（27:45）</h2>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1665s" target="_blank" rel="noopener noreferrer">27:45</a> 那麼，也許我們可以稍微談談，在這個領域做研究到底意味著什麼。特別是我一直在思考的一件事是，像我們在座的幾位，我們算是……AI 是在我們已經累積了數十年經驗的時候才出現的，所以我們能運用它做出很棒的成果，也知道怎麼提問、怎麼評估問題。但那些剛進入這個領域的人呢，對吧？他們剛開始做研究、修了一些課、讀了幾篇論文，也讀過妳在部落格上對論文的解讀。他們開始理解這些概念，但還沒有實際經驗。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1698s" target="_blank" rel="noopener noreferrer">28:18</a> 對於如何起步，妳會有什麼建議？像是他們第一步該做什麼？在這個美麗新世界裡，他們應該嘗試著手處理什麼樣的問題或技術，來累積一些經驗？嗯哼。我真的很感謝自己早期做 AI 的經驗。如果我回想其中哪個部分最重要，就像是：你有沒有覺得 自己有信心親自實作系統的核心機制或核心部分？</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1734s" target="_blank" rel="noopener noreferrer">28:54</a> 舉例來說，你能不能從頭實作一個 Transformer？它其實就只有幾百行程式碼。它並沒有那麼複雜。但是，一步步走過每個步驟，知道哪個部分有效、哪個部分沒效，搞懂所有矩陣維度的轉換，搞懂每一層的設定、搞懂不同超參數之間的關係；自己動手跑這種小型實驗，幫助很大。我認為這某種程度上會迫使你對整個端到端系統如何運作建立良好的理解。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1771s" target="_blank" rel="noopener noreferrer">29:31</a> 我猜在過去，這類專案算是被迫要做的，因為身為學生，你坐在實驗室裡，如果你不自己實作出來，沒有人會幫你。所以你必須想辦法讓它跑起來。然後看看那個……所以 [笑聲]是啊。你當時是有誘因去這麼做的。對，然後現在你面對著一個非常誘人的選擇，就是直接叫模型來實作它，你把內容讀過一遍，就覺得自己理解了。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1802s" target="_blank" rel="noopener noreferrer">30:02</a> 這又回到了我前面提的思考框架：你究竟是真的學到了東西，還是只有「學到了」的錯覺。舉例來說，我一直以來都在用的一個方法是，如果我想學某個東西，我會想確保自己能清楚地向另一個人解釋這件事，而且每一步都能解釋出為什麼。其實這也是為什麼我早期會開始寫部落格。因為我需要有信心去為我在部落格上寫下的每一句話、每一個方程式負責。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1835s" target="_blank" rel="noopener noreferrer">30:35</a> 所以我必須非常確定自己真的懂了。這當然很花時間，也付出很多汗水和淚水，但這部分我覺得是沒辦法繞過去的。不過有了 AI 模型之後，我覺得這個過程可以變得順暢且愉快許多。而且也要記住，AI 研究是一門實證科學。所以你確實需要親自捲起袖子動手做。我同意妳的看法。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1865s" target="_blank" rel="noopener noreferrer">31:05</a> 我認為要研究一個主題需要一種程度的理解，而要真正去教別人這個主題，則需要高出許多的理解程度。因為就像人類一樣，我想 AI 也超級聰明，它們會揭露出你所有理解不足的地方，或是你無法把兩個你各自理解的主題串連起來的能力缺口。所以我同意妳的說法，這是非常有趣的一點。</p>
+<h2 id="sec-12">章節 12：重新思考怎麼教（31:23）</h2>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1884s" target="_blank" rel="noopener noreferrer">31:24</a> 那麼，也許可以舉一門妳在大學或研究所最喜歡的課為例，妳會怎麼改變它？像是妳會怎麼把剛才說的這些理念，融入我們現在使用的教學過程中？不一定要是大學課程。也可以是我們課後做的某種學習活動，對吧？嗯哼。嗯……我會說，嗯，也許我就講得比較概括一點。我認為死背事實變得比較沒那麼有趣了，反而是像親手把東西做出來。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1918s" target="_blank" rel="noopener noreferrer">31:58</a> 像是我記得我以前修過一門課，我必須 從頭打造一個搜尋引擎，從爬蟲（crawler）、索引器（indexer）、排序（ranking）到建置前端都要自己來，我覺得這件事非常有趣，而且我在每一個步驟都學到了很多。像是更偏向「實作驅動」的學習方式，我覺得會是件很有趣的事。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1952s" target="_blank" rel="noopener noreferrer">32:32</a> 對，這說得通。我想我背上到現在還留著大學時期修作業系統課的傷疤。那是我經歷過最棒的學習體驗。所以，我同意妳的看法。</p>
+<h2 id="sec-13">章節 13：對 AI 廢料說不（32:42）</h2>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1962s" target="_blank" rel="noopener noreferrer">32:42</a> 那麼，在結束前也許最後一件事是，妳已經提到年輕人應該學會如何學習。這是最重要的技能。還有其他妳會推薦剛踏入職場的人去培養的技能，讓他們能在這個美麗新世界脫穎而出嗎？向 AI 廢料（AI slop）說不。[笑聲]太棒了。我們必須能夠分辨什麼是廢料。所以，這很棒。那麼，Lilian，非常感謝。這真的讓我很感激，也很高興我們能當面對談。</p>
+<p><a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1993s" target="_blank" rel="noopener noreferrer">33:13</a> 再次提醒，還沒看過 Lilian 部落格的朋友，請務必去看看。它非常有洞見，也是了解 AI 接下來發展動向的絕佳管道。謝謝妳，Lilian。謝謝。讓我們給 Lilian 和 Christos 一個熱烈的掌聲吧？謝謝。[掌聲]</p>
+</article></main>
+<footer>
+<p>本譯文為非官方翻譯，完整版權歸原頻道 <strong>LMSYS Org Official</strong> 所有；AI 翻譯未對照原音，僅供閱讀與研究。</p>
+<p>製作分工：AGY（批次初譯）、Claude Sonnet（13 章精修）、Claude Opus（跨章統一審查）。</p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img')||box.appendChild(document.createElement('img')), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+</body>
+</html>

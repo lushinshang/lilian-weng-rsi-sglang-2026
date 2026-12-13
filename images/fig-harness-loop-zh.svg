@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <title>Harness 的外圍控制迴圈</title>
+  <desc>模型本體與外圍 Harness 編排層邊界示意。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#cc785c"/>
+    </marker>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#984b33"/>
+    </marker>
+    <style>
+      .bg { fill: #faf9f5; }
+      .title { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 26px; font-weight: 700; fill: #141413; }
+      .panel { fill: #f5f0e8; stroke: #d8cfc4; stroke-width: 2; }
+      .panel-hi { fill: #fff6f2; stroke: #cc785c; stroke-width: 2.5; }
+      .panel-warn { fill: #fdf2ee; stroke: #984b33; stroke-width: 2.5; }
+      .lbl { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 20px; font-weight: 700; fill: #141413; }
+      .lbl-hi { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 20px; font-weight: 700; fill: #984b33; }
+      .box { fill: #ffffff; stroke: #d8cfc4; stroke-width: 1.8; }
+      .box-hi { fill: #ffffff; stroke: #cc785c; stroke-width: 2; }
+      .txt { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 18px; font-weight: 500; fill: #3d3d3a; }
+      .txt-hi { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 18px; font-weight: 700; fill: #984b33; }
+      .conn { stroke: #cc785c; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+      .conn-muted { stroke: #8a867e; stroke-width: 2; fill: none; marker-end: url(#arr-m); }
+      
+      @keyframes pulseFlow {
+        0% { stroke-dashoffset: 28; opacity: 0.45; }
+        100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      @keyframes fadeStep {
+        from { opacity: 0.35; }
+        to { opacity: 1; }
+      }
+      .anim-1 { animation: fadeStep 0.7s ease-out 0.1s both; }
+      .anim-2 { animation: fadeStep 0.7s ease-out 0.35s both; }
+      .anim-3 { animation: fadeStep 0.7s ease-out 0.6s both; }
+      .anim-4 { animation: fadeStep 0.7s ease-out 0.85s both; }
+      .conn-flow { stroke-dasharray: 8 6; animation: pulseFlow 1.6s linear infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-1, .anim-2, .anim-3, .anim-4 { animation: none; opacity: 1; }
+        .conn-flow { animation: none; stroke-dasharray: none; opacity: 1; }
+      }
+
+      
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1200" height="675"/>
+  
+  <text class="title" x="600" y="54" text-anchor="middle">Harness 的外圍控制迴圈</text>
+  <g class="anim-1">
+    <rect class="panel" x="70" y="95" width="1060" height="525" rx="18"/>
+    <text class="lbl" x="600" y="142" text-anchor="middle">外圍工作系統（Harness）</text>
+  </g>
+  <g class="anim-2">
+    <rect class="panel-hi" x="420" y="175" width="360" height="105" rx="12"/>
+    <text class="txt-hi" x="600" y="235" text-anchor="middle">模型本體（LLM）</text>
+  </g>
+  <g class="anim-3">
+    <rect class="box" x="120" y="340" width="280" height="105" rx="12"/>
+    <text class="txt" x="260" y="400" text-anchor="middle">工具與執行環境</text>
+    <rect class="box" x="460" y="340" width="280" height="105" rx="12"/>
+    <text class="txt" x="600" y="400" text-anchor="middle">持久化檔案與紀錄</text>
+    <rect class="box" x="800" y="340" width="280" height="105" rx="12"/>
+    <text class="txt" x="940" y="400" text-anchor="middle">評估與回饋機制</text>
+  </g>
+  <g class="anim-4">
+    <rect class="box-hi" x="340" y="495" width="520" height="85" rx="12"/>
+    <text class="txt-hi" x="600" y="544" text-anchor="middle">調整架構與提示策略</text>
+  </g>
+  <path class="conn conn-flow" d="M 420 227 L 260 335"/>
+  <path class="conn conn-flow" d="M 600 280 L 600 335"/>
+  <path class="conn conn-flow" d="M 780 227 L 940 335"/>
+  <path class="conn conn-flow" d="M 940 445 L 865 535"/>
+  <path class="conn conn-flow" d="M 340 535 L 260 450"/>
+
+</svg>

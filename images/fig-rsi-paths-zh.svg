@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <title>兩種理解 RSI 的路徑</title>
+  <desc>字面直接改寫權重與務實研究流程路徑比較。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#cc785c"/>
+    </marker>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#984b33"/>
+    </marker>
+    <style>
+      .bg { fill: #faf9f5; }
+      .title { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 26px; font-weight: 700; fill: #141413; }
+      .panel { fill: #f5f0e8; stroke: #d8cfc4; stroke-width: 2; }
+      .panel-hi { fill: #fff6f2; stroke: #cc785c; stroke-width: 2.5; }
+      .panel-warn { fill: #fdf2ee; stroke: #984b33; stroke-width: 2.5; }
+      .lbl { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 20px; font-weight: 700; fill: #141413; }
+      .lbl-hi { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 20px; font-weight: 700; fill: #984b33; }
+      .box { fill: #ffffff; stroke: #d8cfc4; stroke-width: 1.8; }
+      .box-hi { fill: #ffffff; stroke: #cc785c; stroke-width: 2; }
+      .txt { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 18px; font-weight: 500; fill: #3d3d3a; }
+      .txt-hi { font-family: "PingFang TC", "Noto Sans TC", sans-serif; font-size: 18px; font-weight: 700; fill: #984b33; }
+      .conn { stroke: #cc785c; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+      .conn-muted { stroke: #8a867e; stroke-width: 2; fill: none; marker-end: url(#arr-m); }
+      
+      @keyframes pulseFlow {
+        0% { stroke-dashoffset: 28; opacity: 0.45; }
+        100% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      @keyframes fadeStep {
+        from { opacity: 0.35; }
+        to { opacity: 1; }
+      }
+      .anim-1 { animation: fadeStep 0.7s ease-out 0.1s both; }
+      .anim-2 { animation: fadeStep 0.7s ease-out 0.35s both; }
+      .anim-3 { animation: fadeStep 0.7s ease-out 0.6s both; }
+      .anim-4 { animation: fadeStep 0.7s ease-out 0.85s both; }
+      .conn-flow { stroke-dasharray: 8 6; animation: pulseFlow 1.6s linear infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-1, .anim-2, .anim-3, .anim-4 { animation: none; opacity: 1; }
+        .conn-flow { animation: none; stroke-dasharray: none; opacity: 1; }
+      }
+
+      
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1200" height="675"/>
+  
+  <text class="title" x="600" y="54" text-anchor="middle">兩種理解 RSI 的路徑</text>
+  <g class="anim-1">
+    <rect class="panel" x="55" y="100" width="420" height="515" rx="14"/>
+    <text class="lbl" x="265" y="150" text-anchor="middle">字面想像：直接自改權重</text>
+    <rect class="box" x="105" y="230" width="320" height="90" rx="10"/>
+    <text class="txt" x="265" y="282" text-anchor="middle">模型直接改寫權重</text>
+    <rect class="box" x="105" y="420" width="320" height="90" rx="10"/>
+    <text class="txt" x="265" y="472" text-anchor="middle">自我迴圈</text>
+    <path class="conn conn-flow" d="M 265 320 L 265 414"/>
+  </g>
+  <g class="anim-2">
+    <rect class="panel-hi" x="530" y="100" width="615" height="515" rx="14"/>
+    <text class="lbl-hi" x="837" y="150" text-anchor="middle">實務路徑（Weng 框架）</text>
+    <rect class="box-hi" x="575" y="190" width="525" height="75" rx="10"/>
+    <text class="txt-hi" x="837" y="234" text-anchor="middle">研究者與 AI 協作</text>
+    <rect class="box-hi" x="575" y="295" width="525" height="75" rx="10"/>
+    <text class="txt" x="837" y="339" text-anchor="middle">加快假設與實驗</text>
+    <rect class="box-hi" x="575" y="400" width="525" height="75" rx="10"/>
+    <text class="txt" x="837" y="444" text-anchor="middle">改善資料、訓練與模型</text>
+    <rect class="box-hi" x="575" y="505" width="525" height="75" rx="10"/>
+    <text class="txt-hi" x="837" y="549" text-anchor="middle">縮短下一輪研究週期</text>
+    <path class="conn conn-flow" d="M 837 265 L 837 290"/>
+    <path class="conn conn-flow" d="M 837 370 L 837 395"/>
+    <path class="conn conn-flow" d="M 837 475 L 837 500"/>
+  </g>
+
+</svg>
