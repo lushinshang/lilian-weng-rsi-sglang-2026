@@ -402,6 +402,11 @@ h1{word-break:keep-all;overflow-wrap:anywhere;}
 <figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-real-learning-zh-mobile.svg"><img src="images/fig-real-learning-zh.svg" alt="從回答到真正理解" width="1200" height="675" loading="lazy" style="--ar-d:1200/675;--ar-m:720/1280" tabindex="0" role="button" aria-label="放大圖片：從回答到真正理解"></picture><figcaption>圖：依對談中「親手從零實作」建議歸納之學習路徑。</figcaption></figure>
 <p>她舉了從零實作 Transformer（目前大型語言模型常用的神經網路架構）的例子：逐步處理矩陣維度、各層設定與超參數（訓練前由人設定的數值），再自己跑小實驗。本文的理解是，背不背得出完整程式不是重點；實作時撞上的真實限制，才會讓人看懂系統怎麼連在一起。她也提到，自己寫部落格時會要求能解釋每一步，因為必須對寫下的句子和方程式負責。見 <a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1734s" target="_blank" rel="noopener noreferrer">28:54</a>、<a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1816s" target="_blank" rel="noopener noreferrer">30:16</a>。</p>
 <p>本文建議把它變成一個練習：先請 AI 解釋，再選一小塊親手重做；刻意改一個設定，預測結果，接著執行並解釋差異；最後把自己的推理講給別人聽。<strong>AI 可以協助排除障礙，但不必替你吞掉每一次思考。</strong>Weng 自己也認為 AI 可以讓學習過程更順暢、更愉快。見 <a href="https://www.youtube.com/watch?v=un-SX0Egcb8&amp;t=1851s" target="_blank" rel="noopener noreferrer">30:51</a>。</p>
+<h3>觀影反思延伸：把這套想法帶進 AI 證照與資安實戰</h3>
+<aside class="note"><p>說明：這場對談聚焦在 AI 研究與機器學習實作；以下將同一套學習檢驗帶到 <strong>AI 證照備考</strong> 與 <strong>資安滲透測試（PT）</strong>，屬於觀影後的延伸對照，並非講者或主持人原談內容。</p></aside>
+<p>「看懂 AI 的解釋，卻在遇到意外結果時答不出為什麼」，這件事不只發生在寫模型。其他需要動手和判斷的領域也有類似情況，只是檢驗自己是否理解的方式不同：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格（可左右捲動）"><table><thead><tr><th scope="col">學習情境</th><th scope="col">AI 帶來的「假學會」錯覺</th><th scope="col">脫離 AI 的真實檢驗方式</th></tr></thead><tbody><tr><td data-label="學習情境"><strong>從零實作 ML</strong>（依 Weng 的例子延伸）</td><td data-label="AI 帶來的「假學會」錯覺">看懂架構圖與範例程式，以為自己懂了</td><td data-label="脫離 AI 的真實檢驗方式">實際執行撞到維度報錯或 loss 不收斂；改一個超參數，先預測結果再跑小實驗對照</td></tr><tr><td data-label="學習情境"><strong>AI 證照備考</strong>（如 iPAS AI 應用規劃師）</td><td data-label="AI 帶來的「假學會」錯覺">刷題看 AI 解析一直點頭，背下名詞與關鍵字對應</td><td data-label="脫離 AI 的真實檢驗方式">遮住選項自己推導因果；針對錯題請 AI 改寫題幹情境重測；手算或用小腳本驗證混淆矩陣與權衡條件</td></tr><tr><td data-label="學習情境"><strong>資安／滲透測試（PT）實戰</strong>（舉例）</td><td data-label="AI 帶來的「假學會」錯覺">盲貼 AI 生成的 payload、只看漏洞摘要卻看不懂原始封包</td><td data-label="脫離 AI 的真實檢驗方式">僅在授權靶機下，先寫假設與預期回應，再送正常對照組與測試請求；遮掉摘要直接判讀原始 HTTP request／response（例如同為 <code>200</code> 卻回傳他人資料的存取控制問題，可對照 <a href="https://cwe.mitre.org/data/definitions/639.html" target="_blank" rel="noopener noreferrer">CWE-639</a> 與 <a href="https://owasp.org/Top10/A01_2021-Broken_Access_Control" target="_blank" rel="noopener noreferrer">OWASP A01</a>），並反查伺服器與 WAF 日誌</td></tr></tbody></table></div>
+<p>在資安實作裡還多一層限制：在練習環境跑錯 ML 實驗，可能浪費算力與時間；PT 若沒確認授權範圍就把 AI 給的指令往外打，可能中斷服務或觸法。而且測不出問題，也不代表系統真的安全。無論是在練模型、準備證照還是做安全測試，<strong>AI 都可以幫你出題、拆解概念、加速排錯，但「先寫下自己的預測，再對照實際結果」這一步省不掉。</strong></p>
 <h2 id="sec-8">結論：把省下的時間還給判斷</h2>
 <p>AI 讓一次研究能同時展開更多嘗試，評估和理解也跟著變得更急迫。從自我改進談到研究評測，繞回來的始終是同一組問題：<strong>系統拿不拿得到可靠回饋，結果經不經得起獨立檢驗，人知不知道自己為什麼相信它。</strong></p>
 <p>對個人而言，下一次 AI 給出看似完美的答案時，或許可以先留一個問題給自己：如果結果出乎意料，我能指出該從哪裡查起嗎？</p>
@@ -462,6 +467,7 @@ h1{word-break:keep-all;overflow-wrap:anywhere;}
 </details>
 <p class="gh-foot">純 CSS 零 JS 篩選與兩層手風琴索引・支援桌機／手機直屏與深色模式</p>
 </div>
+
 <h2 id="sec-9">製作說明</h2>
 <p>本導讀由 AI 模型完成，不是人類分析，未經人工逐句校稿：Codex 統籌撰稿，AGY、Codex 與 Claude 協助研究及審查。影片字幕為機器產生，未對照原音，可能有誤。</p>
 <p><a href="translation-zh.html">全文譯本</a>｜<a href="player.html">雙語同步播放器</a></p>
